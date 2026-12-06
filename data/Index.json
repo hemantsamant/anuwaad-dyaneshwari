@@ -1,0 +1,191 @@
+{
+  "application": "Anuwaad Dnyaneshwari",
+  "description": "Header metadata index for converted chapters. Set ready=true when a chapter file is delivered.",
+  "chapters": [
+    {
+      "chapterCode": "CH00",
+      "file": "CH00.json",
+      "chapterTitle": "श्री ज्ञानेश्वर स्तोत्र",
+      "ready": true,
+      "totalRecords": 17,
+      "typeBreakdown": {
+        "Chapter": 1,
+        "Introduction": 1,
+        "Ovi": 15
+      },
+      "sourceBreakdown": {
+        "File 2": 17
+      }
+    },
+    {
+      "chapterCode": "CH01",
+      "file": "CH01.json",
+      "chapterTitle": "अध्याय पहिला - ॥ अर्जुनविषादयोगः ॥",
+      "ready": true,
+      "totalRecords": 650,
+      "typeBreakdown": {
+        "Chapter": 1,
+        "Introduction": 1,
+        "Ovi": 601,
+        "Shlok": 47
+      },
+      "sourceBreakdown": {
+        "File 2": 375,
+        "File 1": 275
+      }
+    },
+    {
+      "chapterCode": "CH02",
+      "file": "CH02.json",
+      "chapterTitle": "अध्याय दुसरा - ॥ सांख्ययोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    },
+    {
+      "chapterCode": "CH03",
+      "file": "CH03.json",
+      "chapterTitle": "अध्याय तिसरा - ॥ कर्मयोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    },
+    {
+      "chapterCode": "CH04",
+      "file": "CH04.json",
+      "chapterTitle": "अध्याय चौथा - ॥ ज्ञानकर्मसंन्यासयोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    },
+    {
+      "chapterCode": "CH05",
+      "file": "CH05.json",
+      "chapterTitle": "अध्याय पाचवा - ॥ कर्मसंन्यासयोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    },
+    {
+      "chapterCode": "CH06",
+      "file": "CH06.json",
+      "chapterTitle": "अध्याय सहावा - ॥ आत्मसंयमयोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    },
+    {
+      "chapterCode": "CH07",
+      "file": "CH07.json",
+      "chapterTitle": "अध्याय सातवा - ॥ ज्ञानविज्ञानयोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    },
+    {
+      "chapterCode": "CH08",
+      "file": "CH08.json",
+      "chapterTitle": "अध्याय आठवा - ॥ अक्षरब्रह्मयोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    },
+    {
+      "chapterCode": "CH09",
+      "file": "CH09.json",
+      "chapterTitle": "अध्याय नववा - ॥ राजविद्याराजगुह्ययोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    },
+    {
+      "chapterCode": "CH10",
+      "file": "CH10.json",
+      "chapterTitle": "अध्याय दहावा - ॥ विभूतियोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    },
+    {
+      "chapterCode": "CH11",
+      "file": "CH11.json",
+      "chapterTitle": "अध्याय अकरावा - ॥ विश्वरूपदर्शनयोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    },
+    {
+      "chapterCode": "CH12",
+      "file": "CH12.json",
+      "chapterTitle": "अध्याय बारावा - ॥ भक्तियोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    },
+    {
+      "chapterCode": "CH13",
+      "file": "CH13.json",
+      "chapterTitle": "अध्याय तेरावा - ॥ क्षेत्रक्षेत्रज्ञविभागयोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    },
+    {
+      "chapterCode": "CH14",
+      "file": "CH14.json",
+      "chapterTitle": "अध्याय चौदावा - ॥ गुणत्रयविभागयोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    },
+    {
+      "chapterCode": "CH15",
+      "file": "CH15.json",
+      "chapterTitle": "अध्याय पंधरावा - ॥ पुरुषोत्तमयोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    },
+    {
+      "chapterCode": "CH16",
+      "file": "CH16.json",
+      "chapterTitle": "अध्याय सोळावा - ॥ दैवासुरसंपद्विभागयोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    },
+    {
+      "chapterCode": "CH17",
+      "file": "CH17.json",
+      "chapterTitle": "अध्याय सतरावा - ॥ श्रद्धात्रयविभागयोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    },
+    {
+      "chapterCode": "CH18",
+      "file": "CH18.json",
+      "chapterTitle": "अध्याय अठरावा - ॥ मोक्षसंन्यासयोगः ॥",
+      "ready": false,
+      "totalRecords": null,
+      "typeBreakdown": null,
+      "sourceBreakdown": null
+    }
+  ]
+}
