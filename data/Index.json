@@ -47,7 +47,7 @@
       "chapterCode": "CH03",
       "file": "CH03.json",
       "chapterTitle": "अध्याय तिसरा - ॥ कर्मयोगः ॥",
-      "ready": false,
+      "ready": true,
       "totalRecords": null,
       "typeBreakdown": null,
       "sourceBreakdown": null
@@ -56,8 +56,8 @@
       "chapterCode": "CH04",
       "file": "CH04.json",
       "chapterTitle": "अध्याय चौथा - ॥ ज्ञानकर्मसंन्यासयोगः ॥",
-      "ready": false,
-      "totalRecords": null,
+      "ready": true,
+      "totalRecords": 543,
       "typeBreakdown": null,
       "sourceBreakdown": null
     },
