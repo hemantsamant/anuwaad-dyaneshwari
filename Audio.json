@@ -1,0 +1,95 @@
+{
+  "description": "Audio web app link per Bhagwad Geeta chapter. Leave url empty until the audio is ready.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "अर्जुनविषादयोगः",
+      "url": "https://anuwaad-dyaneshwari-audio.ai.studio"
+    },
+    {
+      "number": 2,
+      "title": "सांख्ययोगः",
+      "url": ""
+    },
+    {
+      "number": 3,
+      "title": "कर्मयोगः",
+      "url": ""
+    },
+    {
+      "number": 4,
+      "title": "ज्ञानकर्मसंन्यासयोगः",
+      "url": ""
+    },
+    {
+      "number": 5,
+      "title": "कर्मसंन्यासयोगः",
+      "url": ""
+    },
+    {
+      "number": 6,
+      "title": "आत्मसंयमयोगः",
+      "url": ""
+    },
+    {
+      "number": 7,
+      "title": "ज्ञानविज्ञानयोगः",
+      "url": ""
+    },
+    {
+      "number": 8,
+      "title": "अक्षरब्रह्मयोगः",
+      "url": ""
+    },
+    {
+      "number": 9,
+      "title": "राजविद्याराजगुह्ययोगः",
+      "url": ""
+    },
+    {
+      "number": 10,
+      "title": "विभूतियोगः",
+      "url": ""
+    },
+    {
+      "number": 11,
+      "title": "विश्वरूपदर्शनयोगः",
+      "url": ""
+    },
+    {
+      "number": 12,
+      "title": "भक्तियोगः",
+      "url": ""
+    },
+    {
+      "number": 13,
+      "title": "क्षेत्रक्षेत्रज्ञविभागयोगः",
+      "url": ""
+    },
+    {
+      "number": 14,
+      "title": "गुणत्रयविभागयोगः",
+      "url": ""
+    },
+    {
+      "number": 15,
+      "title": "पुरुषोत्तमयोगः",
+      "url": ""
+    },
+    {
+      "number": 16,
+      "title": "दैवासुरसंपद्विभागयोगः",
+      "url": ""
+    },
+    {
+      "number": 17,
+      "title": "श्रद्धात्रयविभागयोगः",
+      "url": ""
+    },
+    {
+      "number": 18,
+      "title": "मोक्षसंन्यासयोगः",
+      "url": ""
+    }
+  ]
+}
