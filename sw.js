@@ -7,8 +7,8 @@ self.addEventListener('activate',function(e){
 self.addEventListener('fetch',function(e){
  var r=e.request;if(r.method!=='GET')return;
  var u=new URL(r.url);if(u.origin!==location.origin)return;
- if(/\/CH\d+\.json$/.test(u.pathname)){
-  // chapters: show the saved copy at once, refresh it in the background
+ if(/\/CH\d+\.json$/.test(u.pathname)||/\/images\/[^/]+$/.test(u.pathname)){
+  // chapters and pictures: show the saved copy at once, refresh it in the background
   e.respondWith(caches.open(V).then(function(c){
    return c.match(r).then(function(m){
     var net=fetch(new Request(r,{cache:'no-cache'})).then(function(res){if(res.ok)c.put(r,res.clone());return res});
