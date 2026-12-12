@@ -34,6 +34,8 @@ header{flex:none;position:relative;z-index:5}
 #chap{font-weight:700;font-size:15px;color:var(--chap);line-height:1.2;text-align:left;display:block}
 #chap:after{content:" ▾";font-size:11px}
 #sub{display:block;font-size:13px;color:var(--sub);font-weight:600;margin-top:1px}
+#chBtn{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 9px;border-radius:10px;background:var(--acc);color:var(--bg);font:700 11px/1.15 var(--ui)}
+#chBtn svg{width:21px;height:21px}
 #tg{flex:none;display:flex;flex-direction:column;align-items:center;line-height:1.15;font-size:11px;padding:3px 9px;border-radius:10px;border:1.5px solid var(--acc);color:var(--ink);background:var(--bg)}
 #tg b{font-size:12px;color:var(--chap)}
 #tg[aria-pressed=true]{background:var(--acc)}#tg[aria-pressed=true],#tg[aria-pressed=true] b{color:#fff}
@@ -173,6 +175,7 @@ footer .nv:disabled{opacity:.35}
   </div>
  </div>
  <div class="r2">
+  <button id="chBtn" aria-label="अध्याय यादी"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/><path d="M9 8h6"/></svg><span>अध्याय</span></button>
   <div class="cn"><button id="chap"></button><span id="sub"></span></div>
   <button id="tg" aria-pressed="false"><span>ज्ञानेश्वरी ओवी</span><b></b></button>
  </div>
@@ -349,13 +352,13 @@ function jump(c,p,id){
 // ---- toast / popups
 var pops=['chm','sp','thm','bml'];
 function openP(id){var was=$(id).classList.contains('on');pops.forEach(function(x){$(x).classList.remove('on')});if(!was)$(id).classList.add('on');return!was}
-document.addEventListener('click',function(e){if(!e.target.closest('.pop,#chap,#bS,#bT,#bL'))pops.forEach(function(x){$(x).classList.remove('on')})});
+document.addEventListener('click',function(e){if(!e.target.closest('.pop,#chap,#chBtn,#bS,#bT,#bL'))pops.forEach(function(x){$(x).classList.remove('on')})});
 // ---- controls
 function setFs(v){S.fs=Math.max(14,Math.min(34,v));document.documentElement.style.setProperty('--fs',S.fs+'px');sv('fs',S.fs)}
 $('fm').onclick=function(){setFs(S.fs-2)};$('fp').onclick=function(){setFs(S.fs+2)};
 $('tg').onclick=function(){S.dny=!S.dny;sv('dny',S.dny);S.sel=null;render(true)};
 $('bP').onclick=function(){go(-1)};$('bN').onclick=function(){go(1)};
-$('chap').onclick=function(){
+$('chap').onclick=$('chBtn').onclick=function(){
  $('chm').innerHTML='<button class="hm" data-h="1">⌂ मुख्य पृष्ठ</button>'+CH.map(function(c,i){
   return c.ready?'<button data-i="'+i+'" class="'+(i===S.c?'cur':'')+'">'+esc(c.title)+'</button>':'<button class="off" disabled>'+esc(c.title)+'</button>';
  }).join('');
