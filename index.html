@@ -102,13 +102,8 @@ a.ac:active{transform:scale(.985)}
 #home{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:#553b26;color:#fff}
 #home.off{display:none}
 #home .hi{flex:1;min-height:0;display:flex;justify-content:center}
-#home .hi img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
-#home .hb{flex:none;display:flex;gap:10px;width:100%;max-width:640px;margin:0 auto;padding:8px 12px calc(12px + env(safe-area-inset-bottom,0px))}
-#home .hb button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:8px 10px;border-radius:16px;background:var(--acc);color:var(--bg);border:2px solid rgba(255,220,150,.85);box-shadow:0 4px 14px rgba(0,0,0,.45);text-align:left}
-#home .hb button:active{transform:scale(.97)}
-#home .hb svg{width:32px;height:32px;flex:none}
-#home .hb b{display:block;font:700 19px/1.2 var(--ui)}
-#home .hb small{display:block;font:600 12px/1.3 var(--ui);opacity:.9}
+#home .hi img{width:100%;height:100%;object-fit:cover;object-position:center}
+@media(min-aspect-ratio:7/10){#home .hi img{object-fit:contain}}
 .brand{cursor:pointer}
 #home .brand{cursor:default}
 #home .r1{flex:none}
@@ -197,10 +192,6 @@ footer .nv:disabled{opacity:.35}
 <div id="home">
  <div class="r1"><div class="brand"><img class="logo" id="hl1" alt="संत ज्ञानेश्वर"><div class="tt"><b>अनुवाद ज्ञानेश्वरी</b><small>स्वामी वरदानंद भारती</small></div><img class="logo" id="hl2" alt="स्वामी वरदानंद भारती"></div></div>
  <div class="hi"><img id="homeImg" alt="संत ज्ञानेश्वर महाराज आणि स्वामी वरदानंद भारती" decoding="async"></div>
- <div class="hb">
-  <button id="hCh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.2 5 7.600 4.500 4 4.500v13c3.600 0 6.200.5 8 2 1.800-1.500 4.400-2 8-2v-13c-3.600 0-6.200.5-8 2z"/><path d="M12 6.500v13"/></svg><span><b>अध्याय</b><small>अनुवाद ज्ञानेश्वरी</small></span></button>
-  <button id="hAu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><span><b>श्राव्य</b><small>अनुवाद ज्ञानेश्वरी</small></span></button>
- </div>
  <nav class="hf">
   <button id="fHm" class="cur" aria-label="मुख्य पृष्ठ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 11.500L12 4l8.500 7.500"/><path d="M5.500 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>मुख्य पृष्ठ</span></button>
   <button id="fCh" aria-label="अध्याय"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.500C10.200 5 7.600 4.500 4 4.500v13c3.600 0 6.200.5 8 2 1.800-1.500 4.400-2 8-2v-13c-3.600 0-6.200.5-8 2z"/><path d="M12 6.500v13"/></svg><span>अध्याय</span></button>
@@ -483,9 +474,9 @@ function drawAudio(){
 // optional data/Audio.json: {"chapters":[{"number":2,"url":"https://..."}]} - add links without rebuilding
 getJSON(DATA_BASE+'Audio.json',8000).then(function(j){(j.chapters||[]).forEach(function(c){if(c.number>=1&&c.number<=18&&c.url)AUD_URLS[c.number]=c.url})}).catch(function(){});
 function openAudio(){drawAudio();$('aud').classList.add('on');$('audList').scrollTop=0}
-$('bAu').onclick=openAudio;$('hAu').onclick=openAudio;
+$('bAu').onclick=openAudio;
 function openReader(){$('home').classList.add('off')}
-$('hCh').onclick=openReader;$('fCh').onclick=openReader;$('fAu').onclick=openAudio;
+$('fCh').onclick=openReader;$('fAu').onclick=openAudio;
 var lg=document.querySelectorAll('#rbrand .logo');$('hl1').src=lg[0].src;$('hl2').src=lg[1].src;
 function menuOpen(o){$('hmenu').classList.toggle('on',o)}
 $('fMn').onclick=function(){menuOpen(true)};$('mClose').onclick=function(){menuOpen(false)};
