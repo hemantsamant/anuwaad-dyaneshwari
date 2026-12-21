@@ -109,6 +109,10 @@ a.ac:active{transform:scale(.985)}
 #home .hi img{width:100%;height:100%;object-fit:cover;object-position:center}
 @media(min-aspect-ratio:7/10){#home .hi img{object-fit:contain}}
 .brand{cursor:pointer}
+.hrf{flex:none;width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.18);color:inherit;display:flex;align-items:center;justify-content:center}
+.hrf svg{width:22px;height:22px}
+.hrf.spin svg{animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
 #home .brand{cursor:default}
 #home .r1{flex:none}
 .hf{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--ft);color:var(--ftt);padding:4px max(6px,calc((100% - 760px)/2)) calc(4px + env(safe-area-inset-bottom,0px))}
@@ -210,7 +214,7 @@ footer .nv:disabled{opacity:.35}
 </div>
 <div id="bml" role="dialog" aria-modal="true" aria-label="बुकमार्क"><div id="bmb"></div></div>
 <div id="home">
- <div class="r1"><div class="brand"><img class="logo" id="hl1" alt="संत ज्ञानेश्वर"><div class="tt"><b>अनुवाद ज्ञानेश्वरी</b><small>स्वामी वरदानंद भारती</small></div><img class="logo" id="hl2" alt="स्वामी वरदानंद भारती"></div></div>
+ <div class="r1"><div class="brand"><img class="logo" id="hl1" alt="संत ज्ञानेश्वर"><div class="tt"><b>अनुवाद ज्ञानेश्वरी</b><small>स्वामी वरदानंद भारती</small></div><img class="logo" id="hl2" alt="स्वामी वरदानंद भारती"></div><button id="hRef" class="hrf" aria-label="पृष्ठ ताजे करा" title="पृष्ठ ताजे करा"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-2.500-5.800"/><path d="M20 4v5h-5"/></svg></button></div>
  <div class="hi"><img id="homeImg" alt="संत ज्ञानेश्वर महाराज आणि स्वामी वरदानंद भारती" decoding="async"></div>
  <nav class="hf">
   <button id="fHm" class="cur" aria-label="मुख्य पृष्ठ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 11.500L12 4l8.500 7.500"/><path d="M5.500 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>मुख्य पृष्ठ</span></button>
@@ -240,6 +244,8 @@ footer .nv:disabled{opacity:.35}
 (function(){
 var DB=(new URLSearchParams(location.search).get('data')||'data/');if(!/\/$/.test(DB))DB+='/';
 var DATA_BASE=DB;
+var FRESH=false;try{FRESH=sessionStorage.getItem('adg_fresh')==='1'}catch(e){}
+try{var _u=new URL(location.href);if(_u.searchParams.has('r')){_u.searchParams.delete('r');history.replaceState(null,'',_u.pathname+_u.search+_u.hash)}}catch(e){}
 var $=function(i){return document.getElementById(i)};
 var mem={};
 function ld(k,d){try{var v=localStorage.getItem('adg_'+k);if(v!==null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:d}
@@ -483,11 +489,11 @@ start();
 }
 // home screen picture is read from the images/ folder while the splash screen is showing
 var HOME_IMG=(new URLSearchParams(location.search).get('home'))||'images/home.jpg';
-var hImg=$('homeImg');hImg.onerror=function(){hImg.style.display='none'};hImg.src=HOME_IMG;
+var hImg=$('homeImg');hImg.onerror=function(){hImg.style.display='none'};hImg.src=HOME_IMG+(FRESH?(HOME_IMG.indexOf('?')<0?'?':'&')+'v='+Date.now():'');
 var sp=$('splash'),hid=false;
 function hideSplash(){if(hid)return;hid=true;sp.classList.add('out');setTimeout(function(){sp.style.display='none'},700)}
 sp.onclick=hideSplash;setTimeout(hideSplash,4000);
-function getJSON(u,ms,fresh){return new Promise(function(res,rej){var t=setTimeout(function(){rej('timeout')},ms||15000);fetch(u,fresh===false?{}:{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){clearTimeout(t);res(j)},function(e){clearTimeout(t);rej(e)})})}
+function getJSON(u,ms,fresh){return new Promise(function(res,rej){var t=setTimeout(function(){rej('timeout')},ms||15000);fetch(u,FRESH?{cache:'reload'}:(fresh===false?{}:{cache:'no-cache'})).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){clearTimeout(t);res(j)},function(e){clearTimeout(t);rej(e)})})}
 function loadIndex(){
  var pe=$('pageEl');pe.innerHTML='<section class="box intro">लोड होत आहे…</section>';
  getJSON(DATA_BASE+'Index.json').then(function(j){
@@ -511,10 +517,26 @@ function drawAudio(){
 }
 // optional data/Audio.json: {"chapters":[{"number":2,"url":"https://..."}]} - add links without rebuilding
 getJSON(DATA_BASE+'Audio.json',8000).then(function(j){(j.chapters||[]).forEach(function(c){if(c.number>=1&&c.number<=18&&c.url)AUD_URLS[c.number]=c.url})}).catch(function(){});
+// Refresh: drop saved copies of the app, chapters and pictures, then reload from the server.
+// Bookmarks, last-read place, font size, colours and the Show/Hide setting are kept (they live in localStorage).
+function hardRefresh(){
+ var b=$('hRef');if(b.classList.contains('spin'))return;
+ if(navigator.onLine===false){toast('इंटरनेट नाही. ताजे करता येणार नाही.');return}
+ b.classList.add('spin');toast('ताजी माहिती आणत आहे…');
+ fetch(DATA_BASE+'Index.json?r='+Date.now(),{cache:'reload'}).then(function(r){if(!r.ok)throw new Error(r.status)}).then(function(){
+  var p=[];
+  if(window.caches&&caches.keys)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));
+  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}));
+  return Promise.all(p.map(function(x){return x.catch(function(){})}));
+ }).then(function(){
+  try{sessionStorage.setItem('adg_fresh','1')}catch(e){}
+  var u=new URL(location.href);u.searchParams.set('r',Date.now());location.replace(u.href);
+ },function(){b.classList.remove('spin');toast('ताजे करता आले नाही. इंटरनेट तपासा.')});
+}
 function openAudio(){drawAudio();$('aud').classList.add('on');$('audList').scrollTop=0}
 $('bAu').onclick=openAudio;
 function openReader(){$('home').classList.add('off')}
-$('fCh').onclick=openReader;$('fAu').onclick=openAudio;
+$('hRef').onclick=hardRefresh;$('fCh').onclick=openReader;$('fAu').onclick=openAudio;
 var lg=document.querySelectorAll('#rbrand .logo');$('hl1').src=lg[0].src;$('hl2').src=lg[1].src;
 function menuOpen(o){$('hmenu').classList.toggle('on',o)}
 $('fMn').onclick=function(){menuOpen(true)};$('mClose').onclick=function(){menuOpen(false)};
