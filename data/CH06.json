@@ -1,6 +1,6 @@
 {
-  "chapterCode": "CH06",
-  "chapterTitle": "अध्याय सहावा - आत्मसंयमयोग\nश्रीगणेशाय नमः ।",
+  "chapterCode": "CH06_2",
+  "chapterTitle": "अध्याय सहावा - आत्मसंयमयोग",
   "totalRecords": 1094,
   "records": [
     {
@@ -9,13 +9,13 @@
       "type": "Chapter",
       "record": null,
       "newPage": false,
-      "text": "अध्याय सहावा - आत्मसंयमयोग\nश्रीगणेशाय नमः ।"
+      "text": "अध्याय सहावा - आत्मसंयमयोग"
     },
     {
       "id": 2,
       "source": "File 2",
-      "type": "Ovi",
-      "record": "0",
+      "type": "Introduction",
+      "record": null,
       "newPage": false,
       "text": "श्रीगणेशाय नमः ।"
     },
